@@ -639,3 +639,266 @@ button:hover {
         grid-template-columns: 1fr;
     }
 }
+
+
+/* ==================================================
+   REFERENCE LAYOUT - CAMPUS NOTICE HOME PAGE
+   ================================================== */
+
+body {
+    background: #eef6ed;
+    color: #173d24;
+}
+
+/* Centered school header */
+.header {
+    min-height: 180px;
+    padding: 8px 20px 24px;
+    background: #c9e5c9;
+    border: 1px solid #34883d;
+    border-bottom: 2px solid #34883d;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    color: #111;
+}
+
+.logo {
+    justify-content: center;
+}
+
+.logo img {
+    width: 76px;
+    height: 76px;
+    object-fit: contain;
+}
+
+.school-title {
+    margin: 0;
+    text-align: center;
+    font-size: clamp(22px, 3vw, 32px);
+    font-weight: 700;
+    color: #080808;
+}
+
+/* Green navigation bar */
+.navbar {
+    min-height: 54px;
+    margin-top: 4px;
+    padding: 12px 20px;
+    background: #348b3d;
+    border: 1px solid #267a31;
+    box-shadow: none;
+    gap: clamp(18px, 4vw, 58px);
+}
+
+.navbar a {
+    color: #fff;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.navbar a:hover {
+    color: #e2f2d9;
+}
+
+/* Two-column dashboard */
+.home-dashboard {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 5px;
+    margin-top: 5px;
+    min-height: 355px;
+}
+
+.notices-panel {
+    min-width: 0;
+    min-height: 355px;
+    padding: 32px 24px 28px;
+    background: #fff;
+    border: 1px solid #348b3d;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.dashboard-heading {
+    margin: 0 0 20px;
+    color: #17652b;
+    font-size: 24px;
+    text-align: center;
+    font-weight: 700;
+}
+
+.notice-grid {
+    width: min(100%, 595px);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.notice-card {
+    height: 185px;
+    border: 2px solid #48b957;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #f2f6ef;
+    box-shadow: none;
+    transition: transform 0.2s ease;
+}
+
+.notice-card:hover {
+    transform: translateY(-3px);
+}
+
+.notice-card img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Post notice panel */
+.post-notice {
+    min-width: 0;
+    margin: 0;
+    padding: 24px 16px 15px;
+    background: #f1f7e9;
+    border: 1px solid #348b3d;
+    border-radius: 0;
+}
+
+.post-notice form {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.post-notice label {
+    margin: 0 0 6px;
+    color: #155d28;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.post-notice input,
+.post-notice textarea {
+    width: 100%;
+    margin: 0 0 10px;
+    padding: 10px;
+    border: 1px solid #80c98a;
+    border-radius: 6px;
+    background: #fff;
+    font-size: 15px;
+}
+
+.post-notice input {
+    height: 38px;
+}
+
+.post-notice textarea {
+    height: 150px;
+    resize: vertical;
+}
+
+.post-notice button {
+    width: 100%;
+    min-height: 51px;
+    margin-top: 9px;
+    padding: 12px;
+    background: #2e8038;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+.post-notice button:hover {
+    background: #236b2d;
+}
+
+/* Footer bar */
+.footer {
+    margin-top: 5px;
+    padding: 0;
+    min-height: 92px;
+    background: #348b3d;
+    border: 1px solid #267a31;
+    border-radius: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.footer-bottom {
+    width: 100%;
+    padding: 25px 10px;
+    border: 0;
+    text-align: center;
+    color: #fff;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.footer-bottom p {
+    margin: 0;
+}
+
+/* Keep the other pages neat and consistent */
+.page-section {
+    border: 1px solid #348b3d;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+/* Responsive layout */
+@media (max-width: 800px) {
+    .home-dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    .notices-panel {
+        min-height: auto;
+    }
+
+    .post-notice {
+        min-height: 330px;
+    }
+
+    .notice-grid {
+        width: min(100%, 600px);
+    }
+}
+
+@media (max-width: 520px) {
+    .header {
+        min-height: 150px;
+    }
+
+    .logo img {
+        width: 65px;
+        height: 65px;
+    }
+
+    .navbar {
+        gap: 12px 20px;
+    }
+
+    .navbar a {
+        font-size: 12px;
+    }
+
+    .notices-panel {
+        padding: 25px 12px;
+    }
+
+    .notice-grid {
+        grid-template-columns: 1fr;
+        max-width: 280px;
+    }
+
+    .notice-card {
+        height: 190px;
+    }
+}

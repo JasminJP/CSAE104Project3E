@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -12,17 +11,9 @@
 <!-- HEADER -->
 <header class="header">
     <div class="logo">
-        <img src="CNHS LOGO.avif" alt="CNHS Logo">
-        <div>
-            <h2>CABA NATIONAL</h2>
-            <span>HIGH SCHOOL</span>
-        </div>
+        <img src="CNHS LOGO.avif" alt="Caba National High School Logo">
     </div>
-
-    <div class="header-info">
-        <span>📍 Caba, La Union</span>
-        <span>✉ cnhs@example.com</span>
-    </div>
+    <h1 class="school-title">Caba National High School</h1>
 </header>
 
 <!-- NAVIGATION -->
@@ -32,7 +23,6 @@
     <a href="#admission">ADMISSION</a>
     <a href="#calendar">CAMPUS CALENDAR</a>
     <a href="#contact">CONTACT US</a>
-    <a href="#enroll" class="enroll-link">ENROLL NOW</a>
 </nav>
 
 <main>
@@ -40,173 +30,40 @@
 <!-- HOME PAGE -->
 <section id="home" class="page">
 
-    <!-- HERO SECTION -->
-    <div class="hero">
+    <div class="home-dashboard">
 
-        <div class="hero-text">
-            <span class="subtitle">WELCOME TO OUR SCHOOL</span>
+        <!-- CAMPUS NOTICES -->
+        <div class="notices-panel">
+            <h2 class="dashboard-heading">CAMPUS NOTICE</h2>
 
-            <h1>
-                Inspiring Minds,
-                <span>Building Futures.</span>
-            </h1>
+            <div class="notice-grid">
+                <div class="notice-card">
+                    <img src="Enrollment.jpg" alt="School announcement">
+                </div>
 
-            <p>
-                Welcome to Caba National High School!
-                A community dedicated to learning,
-                excellence, creativity, and leadership.
-            </p>
+                <div class="notice-card">
+                    <img src="event.jpg" alt="School activities">
+                </div>
 
-            <div class="hero-buttons">
-                <a href="#admission" class="hero-btn">
-                    Explore Admission →
-                </a>
-
-                <a href="#about" class="learn-btn">
-                    Learn More
-                </a>
+                <div class="notice-card">
+                    <img src="student.jpg" alt="Student activities">
+                </div>
             </div>
         </div>
 
-        <div class="hero-image">
-            <img src="BG_CNHS.png" alt="School Campus">
-        </div>
+        <!-- POST NOTICE FORM -->
+        <aside class="post-notice">
+            <form>
+                <label for="notice-title">Title</label>
+                <input id="notice-title" type="text" placeholder="">
 
-    </div>
+                <label for="notice-message">Message</label>
+                <textarea id="notice-message" placeholder=""></textarea>
 
-    <!-- CAMPUS STATISTICS -->
-    <div class="stats">
+                <button type="button">Post Notice</button>
+            </form>
+        </aside>
 
-        <div class="stat-item">
-           
-            <div>
-                <h2>Students</h2>
-                <p>Learning Community</p>
-            </div>
-        </div>
-
-        <div class="stat-item">
-            
-            <div>
-                <h2>Teachers</h2>
-                <p>Dedicated Educators</p>
-            </div>
-        </div>
-
-        <div class="stat-item">
-
-            <div>
-                <h2>Education</h2>
-                <p>Quality Learning</p>
-            </div>
-        </div>
-
-        <div class="stat-item">
-         
-            <div>
-                <h2>Campus</h2>
-                <p>Our School Community</p>
-            </div>
-        </div>
-
-    </div>
-
-    <!-- CAMPUS NOTICES -->
-    <div class="section-heading">
-        <h2>Campus Notices</h2>
-        <a href="#contact">View All →</a>
-    </div>
-
-    <div class="notice-grid">
-
-        <div class="notice-card">
-            <img src="Enrollment.jpg" alt="School Announcement">
-            <div class="notice-content">
-                <h3>School Announcement</h3>
-                <p>Stay updated with the latest school announcements.</p>
-            </div>
-        </div>
-
-        <div class="notice-card">
-            <img src="event.jpg" alt="School Activities">
-            <div class="notice-content">
-                <h3>School Activities</h3>
-                <p>Discover the different activities in our campus.</p>
-            </div>
-        </div>
-
-        <div class="notice-card">
-            <img src="notice3.jpg" alt="Student Activities">
-            <div class="notice-content">
-                <h3>Student Activities</h3>
-                <p>Explore student programs and achievements.</p>
-            </div>
-        </div>
-
-    </div>
-
-    <!-- ABOUT PREVIEW -->
-    <div class="about-preview">
-
-        <div class="about-image">
-            <img src="building1.jpg" alt="School Building">
-        </div>
-
-        <div class="about-text">
-            <span class="subtitle">OUR SCHOOL</span>
-            <h2>Why Choose Caba National High School?</h2>
-
-            <p>
-                We are committed to providing quality education
-                and developing students who are responsible,
-                creative, and prepared for the future.
-            </p>
-
-            <a href="#about" class="hero-btn">Discover More →</a>
-        </div>
-
-    </div>
-
-    <!-- LATEST ANNOUNCEMENTS -->
-    <div class="section-heading">
-        <h2>Latest Announcements</h2>
-    </div>
-
-    <div class="announcement-grid">
-
-        <div class="announcement-card">
-            <span class="announcement-label">ANNOUNCEMENT</span>
-            <h3>Welcome Students!</h3>
-            <p>
-                Welcome to our Campus Portal.
-                Stay updated with school announcements and activities.
-            </p>
-        </div>
-
-        <div class="announcement-card">
-            <span class="announcement-label">ENROLLMENT</span>
-            <h3>Enrollment Announcement</h3>
-            <p>
-                Enrollment is now open.
-                Visit the Admission section for more information.
-            </p>
-        </div>
-
-    </div>
-
-    <!-- POST A NOTICE -->
-    <div class="post-notice">
-        <h2>Post a Notice</h2>
-
-        <form>
-            <label>Title:</label>
-            <input type="text" placeholder="Enter title">
-
-            <label>Message:</label>
-            <textarea placeholder="Write your message here..."></textarea>
-
-            <button type="button">Post Notice</button>
-        </form>
     </div>
 
 </section>
@@ -416,44 +273,9 @@
 
 <!-- FOOTER -->
 <footer class="footer">
-
-    <div class="footer-content">
-
-        <div class="footer-about">
-            <h2>CABA NATIONAL HIGH SCHOOL</h2>
-            <p>
-                Inspiring Minds, Building Futures.
-                Providing quality education for every student.
-            </p>
-        </div>
-
-        <div>
-            <h3>Quick Links</h3>
-            <a href="#home">Home</a>
-            <a href="#about">About</a>
-            <a href="#admission">Admission</a>
-        </div>
-
-        <div>
-            <h3>For Students</h3>
-            <a href="#calendar">Campus Calendar</a>
-            <a href="#enroll">Enrollment</a>
-            <a href="#contact">Contact Us</a>
-        </div>
-
-        <div>
-            <h3>Contact Us</h3>
-            <p>Caba, La Union</p>
-            <p>cnhs@example.com</p>
-            <p>09XX-XXX-XXXX</p>
-        </div>
-
-    </div>
-
     <div class="footer-bottom">
-        <p>© 2026 Caba National High School. All Rights Reserved.</p>
+        <p>CABA NATIONAL HIGH SCHOOL</p>
     </div>
-
 </footer>
 
 </body>
