@@ -1,5 +1,8 @@
 
-/* GENERAL */
+/* =====================================
+   GENERAL
+===================================== */
+
 * {
     margin: 0;
     padding: 0;
@@ -9,14 +12,20 @@
 
 html {
     scroll-behavior: smooth;
+    min-width: 1200px;
 }
 
 body {
     background-color: #f8f7f2;
     color: #333;
+    min-width: 1200px;
+    width: 100%;
 }
 
-/* HEADER */
+/* =====================================
+   HEADER
+===================================== */
+
 .header {
     background-color: #123d32;
     color: white;
@@ -38,31 +47,24 @@ body {
     object-fit: contain;
 }
 
-.logo h2 {
-    font-size: 18px;
+.school-title {
+    font-size: 25px;
     letter-spacing: 1px;
 }
 
-.logo span {
-    font-size: 11px;
-    letter-spacing: 2px;
-}
+/* =====================================
+   NAVIGATION
+===================================== */
 
-.header-info {
-    display: flex;
-    gap: 20px;
-    font-size: 12px;
-}
-
-/* NAVIGATION */
 .navbar {
     background-color: white;
     padding: 17px 5%;
     display: flex;
     justify-content: center;
     align-items: center;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     gap: 30px;
+    white-space: nowrap;
     box-shadow: 0 2px 8px rgba(0,0,0,0.06);
 }
 
@@ -71,20 +73,17 @@ body {
     text-decoration: none;
     font-size: 13px;
     font-weight: bold;
+    transition: 0.3s;
 }
 
 .navbar a:hover {
     color: #b58b35;
 }
 
-.navbar .enroll-link {
-    background-color: #b58b35;
-    color: white;
-    padding: 11px 18px;
-    border-radius: 4px;
-}
+/* =====================================
+   PAGE NAVIGATION
+===================================== */
 
-/* PAGE NAVIGATION */
 .page {
     display: none;
 }
@@ -101,162 +100,129 @@ body:has(.page:target) #home:not(:target) {
     display: none;
 }
 
-/* HERO SECTION */
-.hero {
+/* =====================================
+   HOME DASHBOARD
+===================================== */
+
+.home-dashboard {
     display: grid;
-    grid-template-columns: 0.9fr 1.1fr;
-    align-items: center;
-    gap: 35px;
-    padding: 45px 5%;
-    min-height: 420px;
-    background-color: #f8f7f2;
+    grid-template-columns: 2fr 0.8fr;
+    gap: 25px;
+    padding: 35px 5%;
+    align-items: start;
 }
 
-.hero-text {
-    padding: 15px;
+.notices-panel {
+    width: 100%;
+    min-width: 0;
 }
 
-.subtitle {
-    color: #b58b35;
-    font-size: 12px;
+/* =====================================
+   WELCOME HERO SECTION
+===================================== */
+
+.hero-section {
+    background: #f8f7f2;
+    padding: 75px 7%;
+    margin-bottom: 35px;
+    border-radius: 8px;
+    width: 100%;
+}
+
+.hero-content {
+    max-width: 850px;
+}
+
+.hero-subtitle {
+    display: block;
+    color: #bd9134;
+    font-size: 13px;
     font-weight: bold;
     letter-spacing: 2px;
+    margin-bottom: 18px;
 }
 
-.hero-text h1 {
-    color: #123d32;
+.hero-content h1 {
     font-family: Georgia, serif;
     font-size: 48px;
     line-height: 1.1;
-    margin: 18px 0;
+    color: #123f34;
+    margin: 0 0 22px;
 }
 
-.hero-text h1 span {
-    color: #b58b35;
+.hero-content h1 span {
+    color: #bd9134;
+    font-family: Arial, sans-serif;
+    font-weight: 700;
 }
 
-.hero-text p {
+.hero-content p {
     color: #555;
-    font-size: 15px;
-    line-height: 1.7;
+    font-size: 16px;
+    line-height: 1.6;
+    max-width: 650px;
     margin-bottom: 25px;
-    max-width: 450px;
 }
 
 .hero-buttons {
     display: flex;
     gap: 12px;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
 }
 
-.hero-btn,
-.learn-btn {
-    display: inline-block;
-    padding: 13px 20px;
-    border-radius: 5px;
-    text-decoration: none;
-    font-size: 13px;
-    font-weight: bold;
-}
+/* =====================================
+   BUTTONS
+===================================== */
 
 .hero-btn {
-    background-color: #123d32;
+    display: inline-block;
+    background: #123f34;
     color: white;
+    text-decoration: none;
+    padding: 14px 22px;
+    border: 1px solid #123f34;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.3s;
 }
 
 .hero-btn:hover {
-    background-color: #245b49;
+    background: #1d5a49;
+    transform: translateY(-2px);
 }
 
-.learn-btn {
-    border: 1px solid #123d32;
-    color: #123d32;
+.secondary-btn {
+    background: transparent;
+    color: #123f34;
 }
 
-.learn-btn:hover {
-    background-color: #123d32;
+.secondary-btn:hover {
+    background: #123f34;
     color: white;
 }
 
-/* HERO IMAGE */
-.hero-image {
-    width: 100%;
-    height: 370px;
-    overflow: hidden;
-    border-radius: 10px;
-}
+/* =====================================
+   CAMPUS NOTICE HEADING
+===================================== */
 
-.hero-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-/* CAMPUS STATISTICS */
-.stats {
-    background-color: #123d32;
-    color: white;
-    margin: -10px 5% 40px;
-    padding: 22px;
-    border-radius: 8px;
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
-}
-
-.stat-item {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    border-right: 1px solid rgba(255,255,255,0.3);
-}
-
-.stat-item:last-child {
-    border-right: none;
-}
-
-.stat-item span {
-    font-size: 28px;
-}
-
-.stat-item h2 {
-    font-size: 15px;
-    margin-bottom: 5px;
-}
-
-.stat-item p {
-    font-size: 11px;
-    color: #ddd;
-}
-
-/* SECTION HEADING */
-.section-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin: 35px 5% 20px;
-}
-
-.section-heading h2 {
+.dashboard-heading {
     color: #123d32;
     font-family: Georgia, serif;
     font-size: 25px;
+    margin: 0 0 20px;
 }
 
-.section-heading a {
-    text-decoration: none;
-    color: #123d32;
-    font-size: 12px;
-    font-weight: bold;
-}
+/* =====================================
+   CAMPUS NOTICE IMAGES
+===================================== */
 
-/* CAMPUS NOTICES */
 .notice-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 20px;
-    margin: 0 5% 50px;
+    width: 100%;
+    margin-bottom: 35px;
 }
 
 .notice-card {
@@ -272,111 +238,118 @@ body:has(.page:target) #home:not(:target) {
 }
 
 .notice-card img {
+    display: block;
     width: 100%;
     height: 180px;
     object-fit: cover;
 }
 
-.notice-content {
-    padding: 18px;
-}
+/* =====================================
+   LATEST ANNOUNCEMENTS
+===================================== */
 
-.notice-content h3 {
-    color: #123d32;
-    margin-bottom: 10px;
-    font-size: 17px;
-}
-
-.notice-content p {
-    font-size: 13px;
-    line-height: 1.6;
-    color: #666;
-}
-
-/* ABOUT PREVIEW */
-.about-preview {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-    background-color: #eeeae0;
-    margin: 45px 0;
-}
-
-.about-image {
-    height: 300px;
-}
-
-.about-image img {
+.latest-announcements {
     width: 100%;
-    height: 100%;
-    object-fit: cover;
+    margin-top: 35px;
+    margin-bottom: 40px;
 }
 
-.about-text {
-    padding: 35px;
-}
-
-.about-text h2 {
-    font-family: Georgia, serif;
+.latest-announcements > h2 {
     color: #123d32;
-    font-size: 30px;
-    margin: 15px 0;
+    font-family: Georgia, serif;
+    font-size: 26px;
+    margin-bottom: 18px;
 }
 
-.about-text p {
-    color: #555;
-    line-height: 1.7;
-    font-size: 14px;
-    margin-bottom: 20px;
-}
+/* TWO EQUAL COLUMNS */
 
-/* ANNOUNCEMENTS */
-.announcement-grid {
+.announcement-list {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px;
-    margin: 0 5% 40px;
+    align-items: stretch;
 }
+
+/* ANNOUNCEMENT CARDS */
 
 .announcement-card {
+    width: 100%;
+    min-height: 145px;
+    height: 100%;
     background-color: white;
-    padding: 25px;
+    padding: 28px;
     border-radius: 8px;
     border-left: 4px solid #b58b35;
     box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    margin: 0;
 }
 
 .announcement-label {
+    display: block;
     color: #b58b35;
     font-size: 11px;
     font-weight: bold;
+    margin-bottom: 13px;
 }
 
 .announcement-card h3 {
     color: #123d32;
-    margin: 12px 0;
+    font-size: 19px;
+    margin-bottom: 14px;
 }
 
 .announcement-card p {
     color: #666;
-    line-height: 1.6;
     font-size: 14px;
+    line-height: 1.6;
+    margin: 0;
 }
 
-/* POST NOTICE */
+/* =====================================
+   POST NOTICE FORM
+===================================== */
+
 .post-notice {
     background-color: white;
     padding: 30px;
-    margin: 40px 5%;
+    margin: 0;
     border-radius: 8px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+    width: 100%;
 }
 
 .post-notice h2 {
     color: #123d32;
+    font-family: Georgia, serif;
+    font-size: 22px;
     margin-bottom: 20px;
 }
 
-/* FORMS */
+.post-notice button {
+    background-color: #123d32;
+    color: white;
+    padding: 13px;
+    border: none;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.post-notice button:hover {
+    background-color: #245b49;
+}
+
+/* =====================================
+   GENERAL FORMS
+===================================== */
+
 form {
     display: flex;
     flex-direction: column;
@@ -384,6 +357,7 @@ form {
 
 label {
     font-weight: bold;
+    font-size: 14px;
     margin-bottom: 8px;
 }
 
@@ -396,6 +370,13 @@ select {
     border: 1px solid #ccc;
     border-radius: 5px;
     font-size: 14px;
+    outline: none;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: #123d32;
 }
 
 textarea {
@@ -404,501 +385,252 @@ textarea {
 }
 
 button {
-    padding: 13px;
-    background-color: #123d32;
-    color: white;
-    border: none;
-    border-radius: 5px;
     cursor: pointer;
-    font-size: 14px;
-    font-weight: bold;
 }
 
-button:hover {
+/* =====================================
+   FORM BOX
+===================================== */
+
+.form-box {
+    background-color: white;
+    padding: 30px;
+    margin-top: 25px;
+    border-radius: 8px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+    max-width: 850px;
+}
+
+.form-box button {
+    background-color: #123d32;
+    color: white;
+    padding: 14px;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.form-box button:hover {
     background-color: #245b49;
 }
 
-/* OTHER PAGES */
+/* =====================================
+   PAGE SECTIONS
+===================================== */
+
 .page-section {
-    background-color: white;
-    width: 90%;
-    max-width: 1100px;
-    margin: 30px auto;
-    padding: 40px;
-    border-radius: 8px;
-    min-height: 400px;
+    padding: 50px 7%;
+    min-height: 500px;
+    background-color: #f8f7f2;
 }
 
 .page-section h2 {
     color: #123d32;
     font-family: Georgia, serif;
-    font-size: 30px;
+    font-size: 35px;
     margin: 15px 0 20px;
+}
+
+.subtitle {
+    color: #b58b35;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
 }
 
 .page-section h3 {
     color: #123d32;
-    margin: 20px 0 10px;
+    font-family: Georgia, serif;
+    font-size: 21px;
+    margin: 25px 0 12px;
 }
 
 .page-section p {
-    line-height: 1.7;
-    margin-bottom: 15px;
+    color: #555;
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 18px;
+    max-width: 900px;
 }
 
 .page-section ul,
 .page-section ol {
-    padding-left: 25px;
+    margin: 15px 0 25px 25px;
     line-height: 2;
+    color: #555;
 }
 
-.form-box {
-    max-width: 600px;
-    margin-top: 25px;
+/* =====================================
+   CAMPUS CALENDAR
+===================================== */
+
+.calendar-container {
+    width: 850px;
+    margin-top: 30px;
 }
 
-/* CAMPUS CALENDAR */
 .event {
     display: flex;
     align-items: center;
-    gap: 20px;
-    padding: 20px;
-    border-bottom: 1px solid #ddd;
+    gap: 25px;
+    background-color: white;
+    padding: 22px;
+    margin-bottom: 18px;
+    border-radius: 8px;
+    border-left: 4px solid #b58b35;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
 }
 
 .event-date {
     background-color: #123d32;
     color: white;
-    padding: 12px;
-    text-align: center;
-    border-radius: 5px;
-    min-width: 65px;
+    min-width: 75px;
+    height: 75px;
+    border-radius: 6px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
 }
 
 .event-date h3 {
     color: white;
-    font-size: 25px;
+    font-size: 27px;
     margin: 0;
 }
 
 .event-date span {
+    font-size: 12px;
+    font-weight: bold;
+    color: #e2c27c;
+}
+
+.event-info h3 {
+    color: #123d32;
+    font-size: 19px;
+    margin: 0 0 8px;
+}
+
+.event-info p {
     font-size: 13px;
+    margin: 0;
 }
 
-/* CONTACT */
+/* =====================================
+   CONTACT INFORMATION
+===================================== */
+
 .contact-info {
-    background-color: #f1f4f0;
-    padding: 20px;
-    border-radius: 5px;
-    margin: 20px 0;
+    background-color: white;
+    padding: 25px;
+    margin: 25px 0;
+    width: 850px;
+    border-radius: 8px;
+    border-left: 4px solid #b58b35;
 }
 
-/* FOOTER */
+.contact-info p {
+    margin-bottom: 12px;
+}
+
+/* =====================================
+   FOOTER
+===================================== */
+
 .footer {
     background-color: #123d32;
     color: white;
+    width: 100%;
     padding: 40px 5% 15px;
+    margin-top: 40px;
 }
 
-.footer-content {
+.footer-container {
     display: grid;
     grid-template-columns: 1.5fr 1fr 1fr 1fr;
-    gap: 30px;
+    gap: 45px;
     padding-bottom: 30px;
 }
 
-.footer-content h2 {
+.footer-column {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.footer-column h2 {
     font-family: Georgia, serif;
-    font-size: 19px;
-    margin-bottom: 15px;
+    font-size: 20px;
+    margin-bottom: 17px;
+    color: white;
 }
 
-.footer-content h3 {
-    font-size: 15px;
-    margin-bottom: 15px;
+.footer-column h3 {
+    font-size: 16px;
+    margin-bottom: 18px;
+    color: white;
 }
 
-.footer-content p,
-.footer-content a {
-    display: block;
-    color: #ddd;
-    text-decoration: none;
+.footer-column p,
+.footer-column a {
     font-size: 12px;
+    line-height: 2;
+    color: #eeeeee;
+    text-decoration: none;
+}
+
+.footer-column a {
+    transition: 0.3s;
+}
+
+.footer-column a:hover {
+    color: #bd9134;
+}
+
+.school-info p {
+    max-width: 350px;
     line-height: 2;
 }
 
-.footer-content a:hover {
-    color: #d6b35b;
-}
+/* COPYRIGHT */
 
 .footer-bottom {
-    text-align: center;
     border-top: 1px solid rgba(255,255,255,0.2);
     padding-top: 15px;
-    font-size: 12px;
-}
-
-/* RESPONSIVE DESIGN */
-@media (max-width: 768px) {
-
-    .header {
-        flex-direction: column;
-        gap: 12px;
-        text-align: center;
-    }
-
-    .header-info {
-        flex-wrap: wrap;
-        justify-content: center;
-    }
-
-    .navbar {
-        gap: 15px;
-        padding: 15px 10px;
-    }
-
-    .navbar a {
-        font-size: 11px;
-    }
-
-    .hero {
-        grid-template-columns: 1fr;
-        padding: 30px 5%;
-    }
-
-    .hero-text h1 {
-        font-size: 36px;
-    }
-
-    .hero-image {
-        height: 250px;
-    }
-
-    .stats {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 20px;
-    }
-
-    .stat-item {
-        border-right: none;
-    }
-
-    .notice-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .about-preview {
-        grid-template-columns: 1fr;
-    }
-
-    .about-image {
-        height: 230px;
-    }
-
-    .announcement-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .footer-content {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .page-section {
-        padding: 25px;
-    }
-}
-
-@media (max-width: 480px) {
-
-    .hero-text h1 {
-        font-size: 32px;
-    }
-
-    .stats {
-        grid-template-columns: 1fr 1fr;
-        padding: 15px 8px;
-    }
-
-    .stat-item {
-        gap: 6px;
-    }
-
-    .stat-item span {
-        font-size: 20px;
-    }
-
-    .stat-item h2 {
-        font-size: 12px;
-    }
-
-    .stat-item p {
-        font-size: 10px;
-    }
-
-    .footer-content {
-        grid-template-columns: 1fr;
-    }
-}
-
-
-/* ==================================================
-   REFERENCE LAYOUT - CAMPUS NOTICE HOME PAGE
-   ================================================== */
-
-body {
-    background: #eef6ed;
-    color: #173d24;
-}
-
-/* Centered school header */
-.header {
-    min-height: 180px;
-    padding: 8px 20px 24px;
-    background: #c9e5c9;
-    border: 1px solid #34883d;
-    border-bottom: 2px solid #34883d;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 8px;
-    color: #111;
-}
-
-.logo {
-    justify-content: center;
-}
-
-.logo img {
-    width: 76px;
-    height: 76px;
-    object-fit: contain;
-}
-
-.school-title {
-    margin: 0;
     text-align: center;
-    font-size: clamp(22px, 3vw, 32px);
-    font-weight: 700;
-    color: #080808;
-}
-
-/* Green navigation bar */
-.navbar {
-    min-height: 54px;
-    margin-top: 4px;
-    padding: 12px 20px;
-    background: #348b3d;
-    border: 1px solid #267a31;
-    box-shadow: none;
-    gap: clamp(18px, 4vw, 58px);
-}
-
-.navbar a {
-    color: #fff;
-    font-size: 16px;
-    font-weight: 700;
-}
-
-.navbar a:hover {
-    color: #e2f2d9;
-}
-
-/* Two-column dashboard */
-.home-dashboard {
-    display: grid;
-    grid-template-columns: 2fr 1fr;
-    gap: 5px;
-    margin-top: 5px;
-    min-height: 355px;
-}
-
-.notices-panel {
-    min-width: 0;
-    min-height: 355px;
-    padding: 32px 24px 28px;
-    background: #fff;
-    border: 1px solid #348b3d;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-.dashboard-heading {
-    margin: 0 0 20px;
-    color: #17652b;
-    font-size: 24px;
-    text-align: center;
-    font-weight: 700;
-}
-
-.notice-grid {
-    width: min(100%, 595px);
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
-}
-
-.notice-card {
-    height: 185px;
-    border: 2px solid #48b957;
-    border-radius: 10px;
-    overflow: hidden;
-    background: #f2f6ef;
-    box-shadow: none;
-    transition: transform 0.2s ease;
-}
-
-.notice-card:hover {
-    transform: translateY(-3px);
-}
-
-.notice-card img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-/* Post notice panel */
-.post-notice {
-    min-width: 0;
-    margin: 0;
-    padding: 24px 16px 15px;
-    background: #f1f7e9;
-    border: 1px solid #348b3d;
-    border-radius: 0;
-}
-
-.post-notice form {
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-}
-
-.post-notice label {
-    margin: 0 0 6px;
-    color: #155d28;
-    font-size: 16px;
-    font-weight: 700;
-}
-
-.post-notice input,
-.post-notice textarea {
-    width: 100%;
-    margin: 0 0 10px;
-    padding: 10px;
-    border: 1px solid #80c98a;
-    border-radius: 6px;
-    background: #fff;
-    font-size: 15px;
-}
-
-.post-notice input {
-    height: 38px;
-}
-
-.post-notice textarea {
-    height: 150px;
-    resize: vertical;
-}
-
-.post-notice button {
-    width: 100%;
-    min-height: 51px;
-    margin-top: 9px;
-    padding: 12px;
-    background: #2e8038;
-    border-radius: 5px;
-    font-size: 16px;
-}
-
-.post-notice button:hover {
-    background: #236b2d;
-}
-
-/* Footer bar */
-.footer {
-    margin-top: 5px;
-    padding: 0;
-    min-height: 92px;
-    background: #348b3d;
-    border: 1px solid #267a31;
-    border-radius: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.footer-bottom {
-    width: 100%;
-    padding: 25px 10px;
-    border: 0;
-    text-align: center;
-    color: #fff;
-    font-size: 18px;
-    font-weight: 700;
 }
 
 .footer-bottom p {
-    margin: 0;
+    color: white;
+    font-size: 12px;
 }
 
-/* Keep the other pages neat and consistent */
-.page-section {
-    border: 1px solid #348b3d;
-    border-radius: 0;
-    box-shadow: none;
+/* =====================================
+   FIXED DESKTOP LAYOUT
+   NO RESPONSIVE DESIGN
+===================================== */
+
+html,
+body {
+    min-width: 1200px;
 }
 
-/* Responsive layout */
-@media (max-width: 800px) {
-    .home-dashboard {
-        grid-template-columns: 1fr;
-    }
-
-    .notices-panel {
-        min-height: auto;
-    }
-
-    .post-notice {
-        min-height: 330px;
-    }
-
-    .notice-grid {
-        width: min(100%, 600px);
-    }
+.home-dashboard {
+    grid-template-columns: 2fr 0.8fr;
 }
 
-@media (max-width: 520px) {
-    .header {
-        min-height: 150px;
-    }
+.notice-grid {
+    grid-template-columns: repeat(3, 1fr);
+}
 
-    .logo img {
-        width: 65px;
-        height: 65px;
-    }
+.announcement-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
 
-    .navbar {
-        gap: 12px 20px;
-    }
-
-    .navbar a {
-        font-size: 12px;
-    }
-
-    .notices-panel {
-        padding: 25px 12px;
-    }
-
-    .notice-grid {
-        grid-template-columns: 1fr;
-        max-width: 280px;
-    }
-
-    .notice-card {
-        height: 190px;
-    }
+.navbar {
+    flex-wrap: nowrap;
+    white-space: nowrap;
 }
