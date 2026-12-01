@@ -1,540 +1,154 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Caba National High School</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Campus Notices</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-<header class="header">
+    <!-- HEADER -->
+    <header>
+        <h1>Campus Notices</h1>
 
-    <div class="header-content">
+        <nav aria-label="Main">
+            <ul>
+                <li><a href="#notices">Notices</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#deadlines">Deadlines</a></li>
+                <li><a href="#submit">Post a Notice</a></li>
+            </ul>
+        </nav>
+    </header>
 
-        <div class="logo">
-            <img src="CNHS LOGO.avif" alt="Caba National High School Logo">
-        </div>
+    <main>
 
-        <h1 class="school-title">
-            Caba National High School
-        </h1>
+        <!-- LATEST NOTICES -->
+        <section id="notices">
 
-    </div>
+            <h2>Latest Notices</h2>
 
-</header>
+            <article class="notice">
+                <h3>Library Hours Extended</h3>
+                <p>The library stays open until 9 PM during midterm week.</p>
+            </article>
 
-<!-- NAVIGATION -->
-<nav class="navbar">
-    <a href="#home">HOME</a>
-    <a href="#about">ABOUT</a>
-    <a href="#admission">ADMISSION</a>
-    <a href="#calendar">CAMPUS CALENDAR</a>
-    <a href="#contact">CONTACT US</a>
-</nav>
+            <article class="notice">
+                <h3>Upcoming School Activities</h3>
+                <p>Students are encouraged to participate in campus activities.</p>
+            </article>
 
-<main>
+            <article class="notice">
+                <h3>Enrollment Announcement</h3>
+                <p>Please check the enrollment schedule for important dates.</p>
+            </article>
 
-<!-- =====================================
-     HOME PAGE
-===================================== -->
+        </section>
 
-<section id="home" class="page">
+        <!-- CAMPUS GALLERY -->
+        <section id="gallery">
 
-    <div class="home-dashboard">
+            <h2>Campus Gallery</h2>
 
-        <!-- LEFT COLUMN: CAMPUS NOTICES -->
-        <div class="notices-panel">
+            <div class="gallery">
 
-            <!-- WELCOME HERO SECTION -->
-            <div class="hero-section">
+                <img src="EVENT.jpg" alt="School Event" width="150" height="150">
 
-                <div class="hero-content">
+                <img src="building1.jpg" alt="School Building" width="150" height="150">
 
-                    <span class="hero-subtitle">
-                        WELCOME TO OUR SCHOOL
-                    </span>
-
-                    <h1>
-                        Inspiring Minds,<br>
-                        <span>Building Futures.</span>
-                    </h1>
-
-                    <p>
-                        Welcome to Caba National High School! A community
-                        dedicated to learning, excellence, creativity,
-                        and leadership.
-                    </p>
-
-                    <div class="hero-buttons">
-
-                        <a href="#admission" class="hero-btn">
-                            Explore Admission →
-                        </a>
-
-                        <a href="#about" class="hero-btn secondary-btn">
-                            Learn More
-                        </a>
-
-                    </div>
-
-                </div>
+                <img src="student.jpg" alt="Student Activity" width="150" height="150">
 
             </div>
 
-            <!-- CAMPUS NOTICE -->
-            <h2 class="dashboard-heading">CAMPUS NOTICE</h2>
+        </section>
 
-            <div class="notice-grid">
+        <!-- UPCOMING DEADLINES -->
+        <section id="deadlines">
 
-                <div class="notice-card">
-                    <img src="Enrollment.jpg" alt="School announcement">
-                </div>
+            <h2>Upcoming Deadlines</h2>
 
-                <div class="notice-card">
-                    <img src="event.jpg" alt="School activities">
-                </div>
+            <table>
+                <caption>Deadlines This Month</caption>
 
-                <div class="notice-card">
-                    <img src="student.jpg" alt="Student activities">
-                </div>
+                <thead>
+                    <tr>
+                        <th scope="col">Activity</th>
+                        <th scope="col">Date</th>
+                    </tr>
+                </thead>
 
-            </div>
+                <tbody>
+                    <tr>
+                        <td>Enrollment Ends</td>
+                        <td>20 January</td>
+                    </tr>
 
-            <!-- LATEST ANNOUNCEMENTS -->
-            <div class="latest-announcements">
+                    <tr>
+                        <td>Programming Contest Registration</td>
+                        <td>25 January</td>
+                    </tr>
+                </tbody>
+            </table>
 
-                <h2>Latest Announcements</h2>
+        </section>
 
-                <div class="announcement-list">
+        <!-- POST A NOTICE -->
+        <section id="submit">
 
-                    <!-- FIRST ANNOUNCEMENT -->
-                    <div class="announcement-card">
+            <h2>Post a Notice</h2>
 
-                        <span class="announcement-label">
-                            ANNOUNCEMENT
-                        </span>
+            <form action="#" method="post">
 
-                        <h3>Welcome Students!</h3>
+                <p>
+                    <label for="title">Title</label>
+                    <input type="text" id="title" name="title"
+                           placeholder="Enter notice title"
+                           required maxlength="100">
+                </p>
 
-                        <p>
-                            Welcome to our Campus Portal. Stay updated
-                            with school announcements and activities.
-                        </p>
+                <p>
+                    <label for="category">Category</label>
+                    <select id="category" name="category">
+                        <option value="academic">Academic</option>
+                        <option value="event">Event</option>
+                        <option value="general">General</option>
+                    </select>
+                </p>
 
-                    </div>
+                <p>
+                    <label for="date">Date</label>
+                    <input type="date" id="date" name="date">
+                </p>
 
-                    <!-- SECOND ANNOUNCEMENT -->
-                    <div class="announcement-card">
+                <p>
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message"
+                              rows="4"
+                              placeholder="Write your notice here..."
+                              required></textarea>
+                </p>
 
-                        <span class="announcement-label">
-                            ENROLLMENT
-                        </span>
+                <p>
+                    <label for="email">Your Email</label>
+                    <input type="email" id="email" name="email"
+                           placeholder="Enter your email" required>
+                </p>
 
-                        <h3>Enrollment Announcement</h3>
-
-                        <p>
-                            Enrollment is now open. Visit the Admission
-                            section for more information.
-                        </p>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-
-        <!-- RIGHT COLUMN: POST NOTICE FORM -->
-        <aside class="post-notice">
-
-            <h2>POST NOTICE</h2>
-
-            <form>
-
-                <label for="notice-title">Title</label>
-
-                <input
-                    id="notice-title"
-                    type="text"
-                    placeholder="Enter notice title"
-                >
-
-                <label for="notice-message">Message</label>
-
-                <textarea
-                    id="notice-message"
-                    placeholder="Write your announcement"
-                ></textarea>
-
-                <button type="button">Post Notice</button>
+                <button type="submit">Post Notice</button>
 
             </form>
 
-        </aside>
+        </section>
 
-    </div>
+    </main>
 
-</section>
+    <!-- FOOTER -->
+    <footer>
+        <p>College of Computer Science, DMMMSU-SLUC</p>
+    </footer>
 
-<!-- =====================================
-     ABOUT PAGE
-===================================== -->
-
-<section id="about" class="page">
-
-    <div class="page-section">
-
-        <span class="subtitle">GET TO KNOW US</span>
-
-        <h2>About Our Campus</h2>
-
-        <p>
-            Welcome to Caba National High School!
-            This website provides students with easy access
-            to important school information and announcements.
-        </p>
-
-        <p>
-            Our goal is to provide a convenient platform
-            where students can view campus notices,
-            admission information, enrollment details,
-            and upcoming school activities.
-        </p>
-
-        <h3>Our Mission</h3>
-
-        <p>
-            To provide accessible and reliable information
-            to students through an organized online campus portal.
-        </p>
-
-        <h3>Our Vision</h3>
-
-        <p>
-            To create a connected campus community
-            through technology and innovation.
-        </p>
-
-    </div>
-
-</section>
-
-<!-- =====================================
-     ADMISSION PAGE
-===================================== -->
-
-<section id="admission" class="page">
-
-    <div class="page-section">
-
-        <span class="subtitle">START YOUR JOURNEY</span>
-
-        <h2>Admission</h2>
-
-        <p>
-            Start your academic journey with us!
-            We welcome aspiring students who want
-            to pursue their educational goals.
-        </p>
-
-        <h3>Admission Requirements</h3>
-
-        <ul>
-            <li>Form 138 / Report Card</li>
-            <li>PSA Birth Certificate</li>
-            <li>Good Moral Certificate</li>
-            <li>2x2 ID Picture</li>
-            <li>Certificate of Completion (if applicable)</li>
-        </ul>
-
-        <h3>Admission Procedures</h3>
-
-        <ol>
-            <li>Prepare all admission requirements.</li>
-            <li>Fill out the enrollment form.</li>
-            <li>Submit the required documents.</li>
-            <li>Wait for enrollment confirmation.</li>
-        </ol>
-
-        <a href="#enroll" class="hero-btn">Apply Now →</a>
-
-    </div>
-
-</section>
-
-<!-- =====================================
-     ENROLL PAGE
-===================================== -->
-
-<section id="enroll" class="page">
-
-    <div class="page-section">
-
-        <span class="subtitle">JOIN OUR SCHOOL</span>
-
-        <h2>Enroll Now</h2>
-
-        <p>Fill out the enrollment form below.</p>
-
-        <form class="form-box">
-
-            <label for="fullname">Full Name:</label>
-            <input
-                id="fullname"
-                type="text"
-                placeholder="Enter your full name"
-                required
-            >
-
-            <label for="email">Email Address:</label>
-            <input
-                id="email"
-                type="email"
-                placeholder="Enter your email"
-                required
-            >
-
-            <label for="contact">Contact Number:</label>
-            <input
-                id="contact"
-                type="tel"
-                placeholder="Enter contact number"
-                required
-            >
-
-            <label for="course">Course:</label>
-            <select id="course" required>
-                <option value="">Select Course</option>
-                <option>Junior High School</option>
-                <option>Senior High School</option>
-            </select>
-
-            <label for="year-level">Year Level:</label>
-            <select id="year-level" required>
-                <option value="">Select Year Level</option>
-                <option>Grade 7</option>
-                <option>Grade 8</option>
-                <option>Grade 9</option>
-                <option>Grade 10</option>
-                <option>Grade 11</option>
-                <option>Grade 12</option>
-            </select>
-
-            <button type="submit">Submit Enrollment</button>
-
-        </form>
-
-    </div>
-
-</section>
-
-<!-- =====================================
-     CAMPUS CALENDAR
-===================================== -->
-
-<section id="calendar" class="page">
-
-    <div class="page-section">
-
-        <span class="subtitle">SCHOOL ACTIVITIES</span>
-
-        <h2>Campus Calendar</h2>
-
-        <p>
-            Check out our upcoming campus activities and events.
-        </p>
-
-        <div class="calendar-container">
-
-            <!-- FOUNDATION DAY -->
-            <div class="event">
-
-                <div class="event-date">
-                    <h3>05</h3>
-                    <span>DEC</span>
-                </div>
-
-                <div class="event-info">
-                    <h3>Foundation Day</h3>
-                    <p>School celebration and campus activities.</p>
-                </div>
-
-            </div>
-
-            <!-- INTRAMURALS -->
-            <div class="event">
-
-                <div class="event-date">
-                    <h3>10</h3>
-                    <span>DEC</span>
-                </div>
-
-                <div class="event-info">
-                    <h3>Intramurals</h3>
-                    <p>Annual sports competition.</p>
-                </div>
-
-            </div>
-
-            <!-- CHRISTMAS PARTY -->
-            <div class="event">
-
-                <div class="event-date">
-                    <h3>15</h3>
-                    <span>DEC</span>
-                </div>
-
-                <div class="event-info">
-                    <h3>Christmas Party</h3>
-                    <p>Campus Christmas celebration.</p>
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-<!-- =====================================
-     CONTACT PAGE
-===================================== -->
-
-<section id="contact" class="page">
-
-    <div class="page-section">
-
-        <span class="subtitle">GET IN TOUCH</span>
-
-        <h2>Contact Us</h2>
-
-        <p>Have questions? Feel free to contact us.</p>
-
-        <div class="contact-info">
-
-            <p>
-                <strong>School:</strong>
-                Caba National High School
-            </p>
-
-            <p>
-                <strong>Email:</strong>
-                cnhs@example.com
-            </p>
-
-            <p>
-                <strong>Phone:</strong>
-                09XX-XXX-XXXX
-            </p>
-
-            <p>
-                <strong>Address:</strong>
-                Caba, La Union
-            </p>
-
-        </div>
-
-        <form class="form-box">
-
-            <label for="contact-name">Your Name:</label>
-            <input
-                id="contact-name"
-                type="text"
-                placeholder="Enter your name"
-                required
-            >
-
-            <label for="contact-email">Email:</label>
-            <input
-                id="contact-email"
-                type="email"
-                placeholder="Enter your email"
-                required
-            >
-
-            <label for="contact-message">Message:</label>
-            <textarea
-                id="contact-message"
-                placeholder="Write your message..."
-                required
-            ></textarea>
-
-            <button type="submit">Send Message</button>
-
-        </form>
-
-    </div>
-
-</section>
-
-</main>
-
-<!-- =====================================
-     FOOTER
-===================================== -->
-
-<footer class="footer">
-
-    <div class="footer-container">
-
-        <!-- SCHOOL INFORMATION -->
-        <div class="footer-column school-info">
-
-            <h2>CABA NATIONAL HIGH SCHOOL</h2>
-
-            <p>
-                Inspiring Minds, Building Futures.
-                Providing quality education for every student.
-            </p>
-
-        </div>
-
-        <!-- QUICK LINKS -->
-        <div class="footer-column">
-
-            <h3>Quick Links</h3>
-
-            <a href="#home">Home</a>
-            <a href="#about">About</a>
-            <a href="#admission">Admission</a>
-
-        </div>
-
-        <!-- FOR STUDENTS -->
-        <div class="footer-column">
-
-            <h3>For Students</h3>
-
-            <a href="#calendar">Campus Calendar</a>
-            <a href="#enroll">Enrollment</a>
-            <a href="#contact">Contact Us</a>
-
-        </div>
-
-        <!-- CONTACT INFORMATION -->
-        <div class="footer-column">
-
-            <h3>Contact Us</h3>
-
-            <p>Caba, La Union</p>
-            <p>cnhs@example.com</p>
-            <p>09XX-XXX-XXXX</p>
-
-        </div>
-
-    </div>
-
-    <!-- COPYRIGHT -->
-    <div class="footer-bottom">
-
-        <p>
-            © 2026 Caba National High School. All Rights Reserved.
-        </p>
-
-    </div>
-
-</footer>
+</body>
+</html>

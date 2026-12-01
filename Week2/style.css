@@ -1,649 +1,185 @@
 
-/* =====================================
-   GENERAL
-===================================== */
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: Arial, sans-serif;
+:root {
+  --brand: #17ba35;
+  --brand-soft: #e0ecf8;
+  --surface: #ffffff;
+  --page: #f4f7fa;
+  --text: #1f2933;
+  --border: #d9e2ec;
+  --radius: 8px;
 }
 
-html {
-    scroll-behavior: smooth;
-    min-width: 1200px;
+* {
+  box-sizing: border-box;
 }
 
 body {
-    background-color: #f8f7f2;
-    color: #333;
-    min-width: 1200px;
-    width: 100%;
+  font-family: system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
 }
 
-/* =====================================
-   HEADER
-===================================== */
 /* HEADER */
-.header {
-    background-color: #123d32;
-    color: white;
-    width: 100%;
-    padding: 20px 5%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+header {
+  background: var(--brand);
+  color: white;
+  padding: 16px 24px;
 }
 
-.header-content {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    gap: 10px;
+header h1 {
+  margin-top: 0;
 }
 
-.logo {
-    display: flex;
-    justify-content: center;
-    align-items: center;
+/* MAIN */
+main {
+  max-width: 720px;
+  margin: 24px auto;
+  padding: 0 16px;
 }
 
-.logo img {
-    width: 75px;
-    height: 75px;
-    object-fit: contain;
+section {
+  margin-bottom: 24px;
 }
 
-.school-title {
-    font-family: Georgia, serif;
-    font-size: 25px;
-    color: white;
-    text-align: center;
-    margin: 0;
-    letter-spacing: 1px;
-}
-/* =====================================
-   NAVIGATION
-===================================== */
-
-.navbar {
-    background-color: white;
-    padding: 17px 5%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: nowrap;
-    gap: 30px;
-    white-space: nowrap;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+h2 {
+  color: var(--brand);
 }
 
-.navbar a {
-    color: #24364b;
-    text-decoration: none;
-    font-size: 13px;
-    font-weight: bold;
-    transition: 0.3s;
+/* NOTICE */
+.notice {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 16px;
 }
 
-.navbar a:hover {
-    color: #b58b35;
+.notice h3 {
+  margin-top: 0;
+  color: var(--brand);
 }
 
-/* =====================================
-   PAGE NAVIGATION
-===================================== */
-
-.page {
-    display: none;
+/* TAG */
+.tag {
+  background: var(--brand-soft);
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-size: 0.85rem;
 }
 
-#home {
-    display: block;
+/* NAVIGATION */
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
-.page:target {
-    display: block;
+nav li {
+  display: inline-block;
+  margin-right: 16px;
 }
 
-body:has(.page:target) #home:not(:target) {
-    display: none;
+nav a {
+  color: white;
+  text-decoration: none;
 }
 
-/* =====================================
-   HOME DASHBOARD
-===================================== */
-
-.home-dashboard {
-    display: grid;
-    grid-template-columns: 2fr 0.8fr;
-    gap: 25px;
-    padding: 35px 5%;
-    align-items: start;
+nav a:hover {
+  text-decoration: underline;
 }
 
-.notices-panel {
-    width: 100%;
-    min-width: 0;
+/* GALLERY */
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
-/* =====================================
-   WELCOME HERO SECTION
-===================================== */
-
-.hero-section {
-    background: #f8f7f2;
-    padding: 75px 7%;
-    margin-bottom: 35px;
-    border-radius: 8px;
-    width: 100%;
+.gallery img {
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
 }
 
-.hero-content {
-    max-width: 850px;
+/* TABLE */
+table {
+  border-collapse: collapse;
+  width: 100%;
+  background: var(--surface);
 }
 
-.hero-subtitle {
-    display: block;
-    color: #bd9134;
-    font-size: 13px;
-    font-weight: bold;
-    letter-spacing: 2px;
-    margin-bottom: 18px;
+th, td {
+  border: 1px solid var(--border);
+  padding: 8px;
+  text-align: left;
 }
 
-.hero-content h1 {
-    font-family: Georgia, serif;
-    font-size: 48px;
-    line-height: 1.1;
-    color: #123f34;
-    margin: 0 0 22px;
+th {
+  background: var(--brand-soft);
 }
 
-.hero-content h1 span {
-    color: #bd9134;
-    font-family: Arial, sans-serif;
-    font-weight: 700;
-}
-
-.hero-content p {
-    color: #555;
-    font-size: 16px;
-    line-height: 1.6;
-    max-width: 650px;
-    margin-bottom: 25px;
-}
-
-.hero-buttons {
-    display: flex;
-    gap: 12px;
-    flex-wrap: nowrap;
-}
-
-/* =====================================
-   BUTTONS
-===================================== */
-
-.hero-btn {
-    display: inline-block;
-    background: #123f34;
-    color: white;
-    text-decoration: none;
-    padding: 14px 22px;
-    border: 1px solid #123f34;
-    border-radius: 5px;
-    font-size: 14px;
-    font-weight: bold;
-    transition: 0.3s;
-}
-
-.hero-btn:hover {
-    background: #1d5a49;
-    transform: translateY(-2px);
-}
-
-.secondary-btn {
-    background: transparent;
-    color: #123f34;
-}
-
-.secondary-btn:hover {
-    background: #123f34;
-    color: white;
-}
-
-/* =====================================
-   CAMPUS NOTICE HEADING
-===================================== */
-
-.dashboard-heading {
-    color: #123d32;
-    font-family: Georgia, serif;
-    font-size: 25px;
-    margin: 0 0 20px;
-}
-
-/* =====================================
-   CAMPUS NOTICE IMAGES
-===================================== */
-
-.notice-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-    width: 100%;
-    margin-bottom: 35px;
-}
-
-.notice-card {
-    background-color: white;
-    border-radius: 8px;
-    overflow: hidden;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
-    transition: transform 0.3s;
-}
-
-.notice-card:hover {
-    transform: translateY(-5px);
-}
-
-.notice-card img {
-    display: block;
-    width: 100%;
-    height: 180px;
-    object-fit: cover;
-}
-
-/* =====================================
-   LATEST ANNOUNCEMENTS
-===================================== */
-
-.latest-announcements {
-    width: 100%;
-    margin-top: 35px;
-    margin-bottom: 40px;
-}
-
-.latest-announcements > h2 {
-    color: #123d32;
-    font-family: Georgia, serif;
-    font-size: 26px;
-    margin-bottom: 18px;
-}
-
-/* TWO EQUAL COLUMNS */
-
-.announcement-list {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-    align-items: stretch;
-}
-
-/* ANNOUNCEMENT CARDS */
-
-.announcement-card {
-    width: 100%;
-    min-height: 145px;
-    height: 100%;
-    background-color: white;
-    padding: 28px;
-    border-radius: 8px;
-    border-left: 4px solid #b58b35;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
-
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-
-    margin: 0;
-}
-
-.announcement-label {
-    display: block;
-    color: #b58b35;
-    font-size: 11px;
-    font-weight: bold;
-    margin-bottom: 13px;
-}
-
-.announcement-card h3 {
-    color: #123d32;
-    font-size: 19px;
-    margin-bottom: 14px;
-}
-
-.announcement-card p {
-    color: #666;
-    font-size: 14px;
-    line-height: 1.6;
-    margin: 0;
-}
-
-/* =====================================
-   POST NOTICE FORM
-===================================== */
-
-.post-notice {
-    background-color: white;
-    padding: 30px;
-    margin: 0;
-    border-radius: 8px;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
-    width: 100%;
-}
-
-.post-notice h2 {
-    color: #123d32;
-    font-family: Georgia, serif;
-    font-size: 22px;
-    margin-bottom: 20px;
-}
-
-.post-notice button {
-    background-color: #123d32;
-    color: white;
-    padding: 13px;
-    border: none;
-    border-radius: 5px;
-    font-size: 14px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.post-notice button:hover {
-    background-color: #245b49;
-}
-
-/* =====================================
-   GENERAL FORMS
-===================================== */
-
-form {
-    display: flex;
-    flex-direction: column;
-}
-
-label {
-    font-weight: bold;
-    font-size: 14px;
-    margin-bottom: 8px;
-}
-
-input,
-textarea,
-select {
-    width: 100%;
-    padding: 12px;
-    margin-bottom: 15px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-    font-size: 14px;
-    outline: none;
+/* FORM */
+input, select, textarea {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font: inherit;
 }
 
 input:focus,
-textarea:focus,
-select:focus {
-    border-color: #123d32;
+select:focus,
+textarea:focus {
+  outline: 3px solid var(--brand);
 }
 
-textarea {
-    height: 120px;
-    resize: vertical;
+label {
+  display: block;
+  margin-bottom: 5px;
 }
 
+/* BUTTON */
 button {
-    cursor: pointer;
+  background: var(--brand);
+  color: white;
+  border: 0;
+  border-radius: var(--radius);
+  padding: 10px 20px;
+  font: inherit;
+  cursor: pointer;
 }
 
-/* =====================================
-   FORM BOX
-===================================== */
-
-.form-box {
-    background-color: white;
-    padding: 30px;
-    margin-top: 25px;
-    border-radius: 8px;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
-    max-width: 850px;
+button:hover {
+  background: #0bc415;
 }
 
-.form-box button {
-    background-color: #123d32;
-    color: white;
-    padding: 14px;
-    border: none;
-    border-radius: 5px;
-    font-weight: bold;
-    font-size: 14px;
-    transition: 0.3s;
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 16px;
+  background: var(--brand);
+  color: white;
 }
 
-.form-box button:hover {
-    background-color: #245b49;
+footer p {
+  color: white;
+  margin: 0;
 }
 
-/* =====================================
-   PAGE SECTIONS
-===================================== */
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  nav li {
+    margin-right: 10px;
+    margin-bottom: 8px;
+  }
 
-.page-section {
-    padding: 50px 7%;
-    min-height: 500px;
-    background-color: #f8f7f2;
-}
-
-.page-section h2 {
-    color: #123d32;
-    font-family: Georgia, serif;
-    font-size: 35px;
-    margin: 15px 0 20px;
-}
-
-.subtitle {
-    color: #b58b35;
-    font-size: 12px;
-    font-weight: bold;
-    letter-spacing: 2px;
-}
-
-.page-section h3 {
-    color: #123d32;
-    font-family: Georgia, serif;
-    font-size: 21px;
-    margin: 25px 0 12px;
-}
-
-.page-section p {
-    color: #555;
-    font-size: 15px;
-    line-height: 1.8;
-    margin-bottom: 18px;
-    max-width: 900px;
-}
-
-.page-section ul,
-.page-section ol {
-    margin: 15px 0 25px 25px;
-    line-height: 2;
-    color: #555;
-}
-
-/* =====================================
-   CAMPUS CALENDAR
-===================================== */
-
-.calendar-container {
-    width: 850px;
-    margin-top: 30px;
-}
-
-.event {
-    display: flex;
-    align-items: center;
-    gap: 25px;
-    background-color: white;
-    padding: 22px;
-    margin-bottom: 18px;
-    border-radius: 8px;
-    border-left: 4px solid #b58b35;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
-}
-
-.event-date {
-    background-color: #123d32;
-    color: white;
-    min-width: 75px;
-    height: 75px;
-    border-radius: 6px;
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-}
-
-.event-date h3 {
-    color: white;
-    font-size: 27px;
-    margin: 0;
-}
-
-.event-date span {
-    font-size: 12px;
-    font-weight: bold;
-    color: #e2c27c;
-}
-
-.event-info h3 {
-    color: #123d32;
-    font-size: 19px;
-    margin: 0 0 8px;
-}
-
-.event-info p {
-    font-size: 13px;
-    margin: 0;
-}
-
-/* =====================================
-   CONTACT INFORMATION
-===================================== */
-
-.contact-info {
-    background-color: white;
-    padding: 25px;
-    margin: 25px 0;
-    width: 850px;
-    border-radius: 8px;
-    border-left: 4px solid #b58b35;
-}
-
-.contact-info p {
-    margin-bottom: 12px;
-}
-
-/* =====================================
-   FOOTER
-===================================== */
-
-.footer {
-    background-color: #123d32;
-    color: white;
+  .gallery img {
     width: 100%;
-    padding: 40px 5% 15px;
-    margin-top: 40px;
-}
-
-.footer-container {
-    display: grid;
-    grid-template-columns: 1.5fr 1fr 1fr 1fr;
-    gap: 45px;
-    padding-bottom: 30px;
-}
-
-.footer-column {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-}
-
-.footer-column h2 {
-    font-family: Georgia, serif;
-    font-size: 20px;
-    margin-bottom: 17px;
-    color: white;
-}
-
-.footer-column h3 {
-    font-size: 16px;
-    margin-bottom: 18px;
-    color: white;
-}
-
-.footer-column p,
-.footer-column a {
-    font-size: 12px;
-    line-height: 2;
-    color: #eeeeee;
-    text-decoration: none;
-}
-
-.footer-column a {
-    transition: 0.3s;
-}
-
-.footer-column a:hover {
-    color: #bd9134;
-}
-
-.school-info p {
-    max-width: 350px;
-    line-height: 2;
-}
-
-/* COPYRIGHT */
-
-.footer-bottom {
-    border-top: 1px solid rgba(255,255,255,0.2);
-    padding-top: 15px;
-    text-align: center;
-}
-
-.footer-bottom p {
-    color: white;
-    font-size: 12px;
-}
-
-/* =====================================
-   FIXED DESKTOP LAYOUT
-   NO RESPONSIVE DESIGN
-===================================== */
-
-html,
-body {
-    min-width: 1200px;
-}
-
-.home-dashboard {
-    grid-template-columns: 2fr 0.8fr;
-}
-
-.notice-grid {
-    grid-template-columns: repeat(3, 1fr);
-}
-
-.announcement-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.navbar {
-    flex-wrap: nowrap;
-    white-space: nowrap;
+    height: 180px;
+  }
 }
