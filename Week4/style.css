@@ -1652,3 +1652,50 @@ button:hover {
     }
 
 }
+/* =====================================
+   STICKY HEADER
+===================================== */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    z-index: 9998;
+    background: white;
+}
+
+/* TOP GREEN BAR */
+.site-header .topbar {
+    position: relative;
+    width: 100%;
+    z-index: 2;
+}
+
+/* MAIN WHITE HEADER */
+.site-header .main-header {
+    position: relative;
+    width: 100%;
+    z-index: 2;
+}
+
+/* PREVENT CONTENT FROM HIDING BEHIND HEADER */
+.page {
+    scroll-margin-top: 145px;
+}
+
+/* DARK MODE */
+:root[data-theme="dark"] .site-header {
+    background: var(--app-card);
+}
+
+/* MOBILE */
+@media (max-width: 700px) {
+    .site-header {
+        position: sticky;
+        top: 0;
+    }
+
+    .page {
+        scroll-margin-top: 180px;
+    }
+}

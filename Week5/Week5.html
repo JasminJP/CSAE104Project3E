@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caba National High School</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- SPLASH SCREEN -->
+<div class="splash-screen" id="splashScreen">
+    <div class="splash-content">
+        <img src="CNHS LOGO.avif" alt="Caba National High School Logo">
+        <h1>CABA NATIONAL HIGH SCHOOL</h1>
+        <p>Inspiring Minds, Building Futures.</p>
+        <div class="splash-loader"></div>
+    </div>
+</div>
+
+<!-- LOGIN SCREEN -->
+<section class="auth-screen" id="loginScreen" hidden>
+    <div class="auth-card">
+        <img class="auth-logo" src="CNHS LOGO.avif" alt="CNHS Logo">
+        <h1>Log in</h1>
+        <p class="auth-intro">Welcome back to Caba National High School.</p>
+
+        <form id="logForm">
+            <label for="loginEmail">Email</label>
+            <input id="loginEmail" name="email" type="email"
+                   placeholder="Email" autocomplete="email" required>
+
+            <label for="loginPassword">Password</label>
+            <input id="loginPassword" name="password" type="password"
+                   placeholder="Password" autocomplete="current-password" required>
+
+            <p class="form-message" id="logMsg" aria-live="polite"></p>
+            <button type="submit" class="auth-submit">Log in</button>
+        </form>
+
+        <p class="auth-switch">
+            Don't have an account?
+            <button type="button" class="text-button" id="showRegister">
+                Create an account
+            </button>
+        </p>
+
+        <button type="button" class="auth-back" id="loginBackHome">
+            Back to Home
+        </button>
+    </div>
+</section>
+
+<!-- REGISTER SCREEN -->
+<section class="auth-screen" id="registerScreen" hidden>
+    <div class="auth-card">
+        <img class="auth-logo" src="CNHS LOGO.avif" alt="CNHS Logo">
+        <h1>Create an account</h1>
+        <p class="auth-intro">Register to access the school website.</p>
+
+        <form id="regForm">
+            <label for="registerName">Full name</label>
+            <input id="registerName" name="name" type="text"
+                   placeholder="Enter your full name" autocomplete="name" required>
+
+            <label for="registerEmail">Email</label>
+            <input id="registerEmail" name="email" type="email"
+                   placeholder="Enter your email" autocomplete="email" required>
+
+            <label for="registerPassword">Password</label>
+            <input id="registerPassword" name="password" type="password"
+                   placeholder="At least 8 characters" autocomplete="new-password" required>
+
+            <label for="confirmPassword">Confirm password</label>
+            <input id="confirmPassword" name="confirm" type="password"
+                   placeholder="Confirm your password" autocomplete="new-password" required>
+
+            <p class="form-message" id="regMsg" aria-live="polite"></p>
+            <button type="submit" class="auth-submit">Register</button>
+        </form>
+
+        <p class="auth-switch">
+            Already have an account?
+            <button type="button" class="text-button" id="showLogin">
+                Log in
+            </button>
+        </p>
+
+        <button type="button" class="auth-back" id="registerBackHome">
+            Back to Home
+        </button>
+    </div>
+</section>
+
+<!-- WELCOME SCREEN -->
+<section class="auth-screen" id="welcomeScreen" hidden>
+    <div class="auth-card welcome-card">
+        <img class="auth-logo" src="CNHS LOGO.avif" alt="CNHS Logo">
+        <p class="welcome-kicker">CABA NATIONAL HIGH SCHOOL</p>
+        <h1 id="welcomeText">Welcome!</h1>
+        <p class="auth-intro">
+            We're glad to have you here. Your school community is ready for you.
+        </p>
+        <button type="button" class="auth-submit" id="continueButton">
+            Continue to Home Page
+        </button>
+    </div>
+</section>
+
+<!-- WEBSITE CONTENT -->
+<div id="siteContent">
+
+<!-- STICKY HEADER WRAPPER -->
+<div class="site-header">
+
+    <!-- TOP GREEN BAR -->
+    <div class="topbar">
+        <div class="topbar-left">
+            <span>☎ 09XX-XXX-XXXX</span>
+            <span>✉ cnhs@example.com</span>
+            <span>📍 Caba, La Union</span>
+        </div>
+
+        <div class="topbar-right">
+            <a href="#academics">Career</a>
+            <a href="#about">Alumni</a>
+            <a href="#calendar">News & Events</a>
+
+            <button type="button" id="navLogin" class="topbar-login">
+                Parent Login
+            </button>
+
+            <a href="#admission" class="admission-open">
+                ADMISSION OPEN
+            </a>
+        </div>
+    </div>
+
+    <!-- MAIN HEADER -->
+    <header class="main-header">
+
+        <a href="#home" class="school-brand">
+            <img src="CNHS LOGO.avif" alt="CNHS Logo">
+            <div class="logo-name">
+                <h2>CABA NATIONAL</h2>
+                <span>HIGH SCHOOL</span>
+            </div>
+        </a>
+
+        <!-- NAVIGATION -->
+        <nav class="navbar">
+            <a href="#home" class="active">HOME</a>
+            <a href="#about">ABOUT US</a>
+            <a href="#academics">ACADEMICS</a>
+            <a href="#facilities">FACILITIES</a>
+            <a href="#admission">ADMISSIONS</a>
+            <a href="#gallery">GALLERY</a>
+            <a href="#contact">CONTACT US</a>
+
+            <button type="button"
+                    class="nav-auth-button register-nav-button"
+                    id="navRegister">
+                REGISTER
+            </button>
+
+            <button type="button" class="theme-toggle" id="themeToggle">
+                Dark Mode
+            </button>
+
+            <!-- SEARCH BUTTON -->
+            <button type="button"
+                    class="search-toggle"
+                    id="navSearchButton"
+                    aria-label="Open search"
+                    aria-expanded="false">
+                <span class="search-icon">⌕</span>
+            </button>
+
+            <!-- SEARCH PANEL -->
+            <div class="site-search-panel" id="siteSearchPanel" hidden>
+                <div class="search-input-row">
+                    <input type="search"
+                           id="siteSearchInput"
+                           placeholder="Search announcements..."
+                           aria-label="Search website announcements">
+
+                    <button type="button" id="clearSearch">Clear</button>
+                </div>
+                <p id="searchNoResults" hidden>
+                    No matching announcements found.
+                </p>
+            </div>
+        </nav>
+   </header>
+
+</div>
+<!-- END STICKY HEADER -->
+    <main>
+
+        <!-- HOME PAGE -->
+        <section id="home" class="page">
+
+            <!-- HERO -->
+            <div class="hero">
+                <div class="hero-text">
+                    <span class="subtitle">WELCOME TO OUR SCHOOL</span>
+
+                    <h1>
+                        Inspiring Minds,
+                        <span>Building Futures.</span>
+                    </h1>
+
+                    <p>
+                        Welcome to Caba National High School!
+                        A community dedicated to learning,
+                        excellence, creativity, and leadership.
+                    </p>
+
+                    <div class="hero-buttons">
+                        <a href="#admission" class="hero-btn">
+                            ADMISSION OPEN →
+                        </a>
+
+                        <a href="#about" class="learn-btn">
+                            EXPLORE CAMPUS →
+                        </a>
+                    </div>
+                </div>
+
+                <div class="hero-image">
+                    <img src="BG_CNHS.png" alt="Caba National High School Campus">
+                </div>
+            </div>
+
+            <!-- CAMPUS STATISTICS -->
+            <div class="stats">
+                <div class="stat-item">
+                    <div>
+                        <h2>Students</h2>
+                        <p>Learning Community</p>
+                    </div>
+                </div>
+
+                <div class="stat-item">
+                    <div>
+                        <h2>Teachers</h2>
+                        <p>Dedicated Educators</p>
+                    </div>
+                </div>
+
+                <div class="stat-item">
+                    <div>
+                        <h2>Education</h2>
+                        <p>Quality Learning</p>
+                    </div>
+                </div>
+
+                <div class="stat-item">
+                    <div>
+                        <h2>Campus</h2>
+                        <p>Our School Community</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CAMPUS NOTICES -->
+            <div class="section-heading" id="gallery">
+                <h2>Campus Notices</h2>
+                <a href="#calendar">View All →</a>
+            </div>
+
+            <div class="notice-grid" id="noticeResults">
+
+                <div class="notice-card searchable-item">
+                    <img src="Enrollment.jpg" alt="School Announcement">
+                    <div class="notice-content">
+                        <h3>School Announcement</h3>
+                        <p>Stay updated with the latest school announcements.</p>
+                    </div>
+                </div>
+
+                <div class="notice-card searchable-item">
+                    <img src="event.jpg" alt="School Activities">
+                    <div class="notice-content">
+                        <h3>School Activities</h3>
+                        <p>Discover the different activities in our campus.</p>
+                    </div>
+                </div>
+
+                <div class="notice-card searchable-item">
+                    <img src="student.jpg" alt="Student Activities">
+                    <div class="notice-content">
+                        <h3>Student Activities</h3>
+                        <p>Explore student programs and achievements.</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- ABOUT PREVIEW -->
+            <div class="about-preview">
+                <div class="about-image">
+                    <img src="building1.jpg" alt="School Building">
+                </div>
+
+                <div class="about-text">
+                    <span class="subtitle">OUR SCHOOL</span>
+                    <h2>Why Choose Caba National High School?</h2>
+
+                    <p>
+                        We are committed to providing quality education
+                        and developing students who are responsible,
+                        creative, and prepared for the future.
+                    </p>
+
+                    <a href="#about" class="hero-btn">Discover More →</a>
+                </div>
+            </div>
+
+            <!-- LATEST ANNOUNCEMENTS -->
+            <div class="section-heading">
+                <h2>Latest Announcements</h2>
+            </div>
+
+            <div class="announcement-grid" id="announcementResults">
+
+                <div class="announcement-card searchable-item">
+                    <span class="announcement-label">ANNOUNCEMENT</span>
+                    <h3>Welcome Students!</h3>
+                    <p>
+                        Welcome to our Campus Portal.
+                        Stay updated with school announcements and activities.
+                    </p>
+                </div>
+
+                <div class="announcement-card searchable-item">
+                    <span class="announcement-label">ENROLLMENT</span>
+                    <h3>Enrollment Announcement</h3>
+                    <p>
+                        Enrollment is now open.
+                        Visit the Admission section for more information.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- POST A NOTICE -->
+            <div class="post-notice">
+                <h2>Post a Notice</h2>
+
+                <form id="noticeForm">
+                    <label for="noticeTitle">Title:</label>
+                    <input type="text"
+                           id="noticeTitle"
+                           placeholder="Enter title"
+                           required>
+
+                    <label for="noticeMessage">Message:</label>
+                    <textarea id="noticeMessage"
+                              placeholder="Write your message here..."
+                              required></textarea>
+
+                    <button type="submit">Post Notice</button>
+                    <p id="noticePostMessage" aria-live="polite"></p>
+                </form>
+
+                <div id="postedNotices"></div>
+            </div>
+
+        </section>
+
+        <!-- ABOUT PAGE -->
+        <section id="about" class="page">
+            <div class="page-section">
+                <span class="subtitle">GET TO KNOW US</span>
+                <h2>About Our Campus</h2>
+
+                <p>
+                    Welcome to Caba National High School!
+                    This website provides students with easy access
+                    to important school information and announcements.
+                </p>
+
+                <p>
+                    Our goal is to provide a convenient platform
+                    where students can view campus notices,
+                    admission information, enrollment details,
+                    and upcoming school activities.
+                </p>
+
+                <h3>Our Mission</h3>
+                <p>
+                    To provide accessible and reliable information
+                    to students through an organized online campus portal.
+                </p>
+
+                <h3>Our Vision</h3>
+                <p>
+                    To create a connected campus community
+                    through technology and innovation.
+                </p>
+            </div>
+        </section>
+
+        <!-- ACADEMICS -->
+        <section id="academics" class="page">
+            <div class="page-section">
+                <span class="subtitle">LEARNING AND DEVELOPMENT</span>
+                <h2>Academics</h2>
+                <p>
+                    Caba National High School supports students
+                    through learning opportunities and academic development.
+                </p>
+                <h3>Junior High School</h3>
+                <p>Grade 7 to Grade 10 learning programs.</p>
+                <h3>Senior High School</h3>
+                <p>Grade 11 and Grade 12 learning programs.</p>
+            </div>
+        </section>
+
+        <!-- FACILITIES -->
+        <section id="facilities" class="page">
+            <div class="page-section">
+                <span class="subtitle">OUR SCHOOL ENVIRONMENT</span>
+                <h2>School Facilities</h2>
+                <p>
+                    Learn more about the facilities and learning
+                    environment available in our school.
+                </p>
+                <h3>Learning Spaces</h3>
+                <p>Classrooms and spaces for student learning.</p>
+                <h3>School Environment</h3>
+                <p>A campus community that supports education.</p>
+            </div>
+        </section>
+
+        <!-- ADMISSION PAGE -->
+        <section id="admission" class="page">
+            <div class="page-section">
+                <span class="subtitle">START YOUR JOURNEY</span>
+                <h2>Admission</h2>
+
+                <p>
+                    Start your academic journey with us!
+                    We welcome aspiring students who want
+                    to pursue their educational goals.
+                </p>
+
+                <h3>Admission Requirements</h3>
+                <ul>
+                    <li>Form 138 / Report Card</li>
+                    <li>PSA Birth Certificate</li>
+                    <li>Good Moral Certificate</li>
+                    <li>2x2 ID Picture</li>
+                    <li>Certificate of Completion (if applicable)</li>
+                </ul>
+
+                <h3>Admission Procedures</h3>
+                <ol>
+                    <li>Prepare all admission requirements.</li>
+                    <li>Fill out the enrollment form.</li>
+                    <li>Submit the required documents.</li>
+                    <li>Wait for enrollment confirmation.</li>
+                </ol>
+
+                <a href="#enroll" class="hero-btn">Apply Now →</a>
+            </div>
+        </section>
+
+        <!-- ENROLL PAGE -->
+        <section id="enroll" class="page">
+            <div class="page-section">
+                <span class="subtitle">JOIN OUR SCHOOL</span>
+                <h2>Enroll Now</h2>
+                <p>Fill out the enrollment form below.</p>
+
+                <form class="form-box" id="enrollmentForm">
+                    <label for="enrollName">Full Name:</label>
+                    <input id="enrollName" type="text"
+                           placeholder="Enter your full name" required>
+
+                    <label for="enrollEmail">Email Address:</label>
+                    <input id="enrollEmail" type="email"
+                           placeholder="Enter your email" required>
+
+                    <label for="enrollContact">Contact Number:</label>
+                    <input id="enrollContact" type="tel"
+                           placeholder="Enter contact number" required>
+
+                    <label for="enrollCourse">Course:</label>
+                    <select id="enrollCourse" required>
+                        <option value="">Select Course</option>
+                        <option>Junior High School</option>
+                        <option>Senior High School</option>
+                    </select>
+
+                    <label for="enrollYear">Year Level:</label>
+                    <select id="enrollYear" required>
+                        <option value="">Select Year Level</option>
+                        <option>Grade 7</option>
+                        <option>Grade 8</option>
+                        <option>Grade 9</option>
+                        <option>Grade 10</option>
+                        <option>Grade 11</option>
+                        <option>Grade 12</option>
+                    </select>
+
+                    <button type="submit">Submit Enrollment</button>
+                    <p id="enrollmentMessage" aria-live="polite"></p>
+                </form>
+            </div>
+        </section>
+
+        <!-- CAMPUS CALENDAR -->
+        <section id="calendar" class="page">
+            <div class="page-section">
+                <span class="subtitle">SCHOOL ACTIVITIES</span>
+                <h2>Campus Calendar</h2>
+                <p>Check out our upcoming campus activities and events.</p>
+
+                <div class="calendar-container">
+                    <div class="event">
+                        <div class="event-date">
+                            <h3>05</h3>
+                            <span>DEC</span>
+                        </div>
+                        <div>
+                            <h3>Foundation Day</h3>
+                            <p>School celebration and campus activities.</p>
+                        </div>
+                    </div>
+
+                    <div class="event">
+                        <div class="event-date">
+                            <h3>10</h3>
+                            <span>DEC</span>
+                        </div>
+                        <div>
+                            <h3>Intramurals</h3>
+                            <p>Annual sports competition.</p>
+                        </div>
+                    </div>
+
+                    <div class="event">
+                        <div class="event-date">
+                            <h3>15</h3>
+                            <span>DEC</span>
+                        </div>
+                        <div>
+                            <h3>Christmas Party</h3>
+                            <p>Campus Christmas celebration.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT PAGE -->
+        <section id="contact" class="page">
+            <div class="page-section">
+                <span class="subtitle">GET IN TOUCH</span>
+                <h2>Contact Us</h2>
+                <p>Have questions? Feel free to contact us.</p>
+
+                <div class="contact-info">
+                    <p><strong>School:</strong> Caba National High School</p>
+                    <p><strong>Email:</strong> cnhs@example.com</p>
+                    <p><strong>Phone:</strong> 09XX-XXX-XXXX</p>
+                    <p><strong>Address:</strong> Caba, La Union</p>
+                </div>
+
+                <form class="form-box" id="contactForm">
+                    <label for="contactName">Your Name:</label>
+                    <input id="contactName" type="text"
+                           placeholder="Enter your name" required>
+
+                    <label for="contactEmail">Email:</label>
+                    <input id="contactEmail" type="email"
+                           placeholder="Enter your email" required>
+
+                    <label for="contactMessage">Message:</label>
+                    <textarea id="contactMessage"
+                              placeholder="Write your message..."
+                              required></textarea>
+
+                    <button type="submit">Send Message</button>
+                    <p id="contactFormMessage" aria-live="polite"></p>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-content">
+
+            <div class="footer-about">
+                <h2>CABA NATIONAL HIGH SCHOOL</h2>
+                <p>
+                    Inspiring Minds, Building Futures.
+                    Providing quality education for every student.
+                </p>
+            </div>
+
+            <div>
+                <h3>Quick Links</h3>
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#admission">Admission</a>
+            </div>
+
+            <div>
+                <h3>For Students</h3>
+                <a href="#calendar">Campus Calendar</a>
+                <a href="#enroll">Enrollment</a>
+                <a href="#contact">Contact Us</a>
+            </div>
+
+            <div>
+                <h3>Contact Us</h3>
+                <p>Caba, La Union</p>
+                <p>cnhs@example.com</p>
+                <p>09XX-XXX-XXXX</p>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 Caba National High School. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+</div>
+<!-- END WEBSITE CONTENT -->
+
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    // ELEMENTS
+    const splash = document.getElementById("splashScreen");
+    const loginScreen = document.getElementById("loginScreen");
+    const registerScreen = document.getElementById("registerScreen");
+    const welcomeScreen = document.getElementById("welcomeScreen");
+    const siteContent = document.getElementById("siteContent");
+    const themeToggle = document.getElementById("themeToggle");
+
+    // =================================
+    // LIGHT AND DARK MODE
+    // =================================
+
+    const savedTheme = localStorage.getItem("cnhs-theme") || "light";
+    document.documentElement.dataset.theme = savedTheme;
+
+    function updateThemeButton() {
+        const dark = document.documentElement.dataset.theme === "dark";
+
+        themeToggle.textContent = dark ? "Light Mode" : "Dark Mode";
+        themeToggle.setAttribute(
+            "aria-label",
+            dark ? "Switch to light mode" : "Switch to dark mode"
+        );
+    }
+
+    updateThemeButton();
+
+    themeToggle.addEventListener("click", () => {
+        const nextTheme =
+            document.documentElement.dataset.theme === "dark"
+                ? "light"
+                : "dark";
+
+        document.documentElement.dataset.theme = nextTheme;
+        localStorage.setItem("cnhs-theme", nextTheme);
+        updateThemeButton();
+    });
+
+
+    // =================================
+    // SCREEN NAVIGATION
+    // =================================
+
+    function closeAuthScreens() {
+        loginScreen.hidden = true;
+        registerScreen.hidden = true;
+        welcomeScreen.hidden = true;
+        siteContent.style.display = "block";
+    }
+
+    function showScreen(screen) {
+        siteContent.style.display = "none";
+
+        [loginScreen, registerScreen, welcomeScreen].forEach(item => {
+            item.hidden = item !== screen;
+        });
+    }
+
+    function getUsers() {
+        try {
+            return JSON.parse(localStorage.getItem("cnhs-users") || "[]");
+        } catch {
+            return [];
+        }
+    }
+
+    // PARENT LOGIN
+    document.getElementById("navLogin").addEventListener("click", () => {
+        document.getElementById("logMsg").textContent = "";
+        showScreen(loginScreen);
+    });
+
+    // REGISTER
+    document.getElementById("navRegister").addEventListener("click", () => {
+        document.getElementById("regMsg").textContent = "";
+        showScreen(registerScreen);
+    });
+
+    // BACK TO HOME
+    document.getElementById("loginBackHome").addEventListener("click", closeAuthScreens);
+    document.getElementById("registerBackHome").addEventListener("click", closeAuthScreens);
+
+    // SWITCH TO REGISTER
+    document.getElementById("showRegister").addEventListener("click", () => {
+        document.getElementById("regMsg").textContent = "";
+        showScreen(registerScreen);
+    });
+
+    // SWITCH TO LOGIN
+    document.getElementById("showLogin").addEventListener("click", () => {
+        document.getElementById("logMsg").textContent = "";
+        showScreen(loginScreen);
+    });
+
+
+    // =================================
+    // REGISTRATION
+    // =================================
+
+    document.getElementById("regForm").addEventListener("submit", event => {
+        event.preventDefault();
+
+        const form = event.currentTarget;
+        const name = form.elements.name.value.trim();
+        const email = form.elements.email.value.trim().toLowerCase();
+        const password = form.elements.password.value;
+        const confirm = form.elements.confirm.value;
+        const message = document.getElementById("regMsg");
+
+        if (password.length < 8) {
+            message.textContent = "Password must be at least 8 characters.";
+            return;
+        }
+
+        if (password !== confirm) {
+            message.textContent = "Passwords do not match.";
+            return;
+        }
+
+        const users = getUsers();
+
+        if (users.some(user => user.email === email)) {
+            message.textContent = "An account with this email already exists.";
+            return;
+        }
+
+        users.push({ name, email, password });
+        localStorage.setItem("cnhs-users", JSON.stringify(users));
+
+        form.reset();
+
+        document.getElementById("loginEmail").value = email;
+        document.getElementById("logMsg").textContent =
+            "Registration successful. Please log in.";
+
+        showScreen(loginScreen);
+    });
+
+
+    // =================================
+    // LOGIN
+    // =================================
+
+    document.getElementById("logForm").addEventListener("submit", event => {
+        event.preventDefault();
+
+        const form = event.currentTarget;
+        const email = form.elements.email.value.trim().toLowerCase();
+        const password = form.elements.password.value;
+        const user = getUsers().find(item => item.email === email);
+        const message = document.getElementById("logMsg");
+
+        if (!user || user.password !== password) {
+            message.textContent = "Wrong email or password. Please try again.";
+            return;
+        }
+
+        document.getElementById("welcomeText").textContent =
+            `Welcome, ${user.name}!`;
+
+        form.reset();
+        showScreen(welcomeScreen);
+    });
+
+
+    // CONTINUE TO HOME
+    document.getElementById("continueButton").addEventListener("click", () => {
+        closeAuthScreens();
+        window.location.hash = "home";
+        window.scrollTo(0, 0);
+    });
+
+
+    // =================================
+    // SEARCH BUTTON
+    // =================================
+
+    const searchButton = document.getElementById("navSearchButton");
+    const searchPanel = document.getElementById("siteSearchPanel");
+    const searchInput = document.getElementById("siteSearchInput");
+    const clearSearch = document.getElementById("clearSearch");
+    const noResults = document.getElementById("searchNoResults");
+
+    searchButton.addEventListener("click", () => {
+        searchPanel.hidden = !searchPanel.hidden;
+
+        searchButton.setAttribute(
+            "aria-expanded",
+            String(!searchPanel.hidden)
+        );
+
+        if (!searchPanel.hidden) {
+            searchInput.focus();
+        }
+    });
+
+    function searchWebsite() {
+        const keyword = searchInput.value.toLowerCase().trim();
+        const items = document.querySelectorAll(".searchable-item");
+        let visibleCount = 0;
+
+        items.forEach(item => {
+            const text = item.textContent.toLowerCase();
+            const match = text.includes(keyword);
+
+            item.style.display = match ? "" : "none";
+
+            if (match) visibleCount++;
+        });
+
+        noResults.hidden = keyword === "" || visibleCount > 0;
+    }
+
+    searchInput.addEventListener("input", searchWebsite);
+
+    clearSearch.addEventListener("click", () => {
+        searchInput.value = "";
+        searchWebsite();
+        searchInput.focus();
+    });
+
+    searchInput.addEventListener("keydown", event => {
+        if (event.key === "Enter") {
+            event.preventDefault();
+            document.getElementById("gallery").scrollIntoView({
+                behavior: "smooth"
+            });
+            searchPanel.hidden = true;
+            searchButton.setAttribute("aria-expanded", "false");
+        }
+
+        if (event.key === "Escape") {
+            searchPanel.hidden = true;
+            searchButton.setAttribute("aria-expanded", "false");
+        }
+    });
+
+    // CLOSE SEARCH WHEN CLICKING OUTSIDE
+    document.addEventListener("click", event => {
+        if (
+            !searchPanel.contains(event.target) &&
+            !searchButton.contains(event.target)
+        ) {
+            searchPanel.hidden = true;
+            searchButton.setAttribute("aria-expanded", "false");
+        }
+    });
+
+
+    // =================================
+    // POST A NOTICE
+    // =================================
+
+    document.getElementById("noticeForm").addEventListener("submit", event => {
+        event.preventDefault();
+
+        const title = document.getElementById("noticeTitle").value.trim();
+        const message = document.getElementById("noticeMessage").value.trim();
+        const noticeContainer = document.getElementById("postedNotices");
+        const status = document.getElementById("noticePostMessage");
+
+        if (!title || !message) {
+            status.textContent = "Please enter both title and message.";
+            return;
+        }
+
+        const notice = document.createElement("div");
+        notice.className = "posted-notice-item searchable-item";
+
+        const heading = document.createElement("h3");
+        heading.textContent = title;
+
+        const paragraph = document.createElement("p");
+        paragraph.textContent = message;
+
+        notice.appendChild(heading);
+        notice.appendChild(paragraph);
+
+        noticeContainer.prepend(notice);
+
+        event.target.reset();
+        status.textContent = "Notice posted successfully!";
+    });
+
+
+    // =================================
+    // ENROLLMENT FORM
+    // =================================
+
+    document.getElementById("enrollmentForm").addEventListener("submit", event => {
+        event.preventDefault();
+
+        document.getElementById("enrollmentMessage").textContent =
+            "Your enrollment form has been submitted. Please contact the school for confirmation.";
+
+        event.target.reset();
+    });
+
+
+    // =================================
+    // CONTACT FORM
+    // =================================
+
+    document.getElementById("contactForm").addEventListener("submit", event => {
+        event.preventDefault();
+
+        document.getElementById("contactFormMessage").textContent =
+            "Thank you for your message!";
+
+        event.target.reset();
+    });
+
+
+    // =================================
+    // ACTIVE NAVIGATION LINK
+    // =================================
+
+    function updateActiveNavigation() {
+        const current = window.location.hash || "#home";
+
+        document.querySelectorAll(".main-header .navbar > a").forEach(link => {
+            link.classList.toggle(
+                "active",
+                link.getAttribute("href") === current
+            );
+        });
+    }
+
+    window.addEventListener("hashchange", updateActiveNavigation);
+    updateActiveNavigation();
+
+
+    // =================================
+    // SPLASH SCREEN
+    // =================================
+
+    window.setTimeout(() => {
+        splash.classList.add("hide-splash");
+        closeAuthScreens();
+    }, 1000);
+
+});
+</script>
+
+</body>
+</html>
